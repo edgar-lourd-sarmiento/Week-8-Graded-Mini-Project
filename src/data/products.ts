@@ -1,6 +1,6 @@
 import type { CategoryOption, Product } from "@/types";
 
-const menuImage = (file: string) => `${import.meta.env.BASE_URL}menu/${file}`;
+const menuImage = (file: string) => `${import.meta.env.BASE_URL}public/menu/${file}`;
 
 export const categories: CategoryOption[] = [
   { value: "all", label: "All" },
@@ -11,8 +11,6 @@ export const categories: CategoryOption[] = [
   { value: "inumin", label: "Inumin (Drinks)" },
   { value: "merienda", label: "Merienda" },
 ];
-
-
 
 // Prices are in Philippine pesos. Nutrition values are approximate estimates.
 export const products: Product[] = [
