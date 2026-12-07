@@ -16,18 +16,12 @@ interface ProductImageProps {
   emojiClassName?: string;
 }
 
-/** Resolves "menu/x.jpeg" or "/menu/x.jpeg" against the Vite base URL. */
-function resolveImage(path: string) {
-  if (/^https?:\/\//.test(path)) return path;
-  return `${import.meta.env.BASE_URL}${path.replace(/^\//, "")}`;
-}
-
 /** Shows the product photo if one is set, otherwise a tinted emoji tile. */
 export function ProductImage({ product, className, emojiClassName }: ProductImageProps) {
   if (product.image) {
     return (
       <img
-        src={resolveImage(product.image)}
+        src={product.image}
         alt={product.name}
         loading="lazy"
         className={cn("h-full w-full object-cover", className)}
