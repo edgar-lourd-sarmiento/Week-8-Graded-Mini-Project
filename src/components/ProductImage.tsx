@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { cn } from "@/lib/utils";
 import type { Product, ProductCategory } from "@/types";
 
@@ -17,22 +16,14 @@ interface ProductImageProps {
   emojiClassName?: string;
 }
 
-function resolveImageSrc(image: string): string {
-  // Leave full URLs alone; otherwise prefix Vite's base path.
-  if (/^https?:\/\//.test(image)) return image;
-  return `${import.meta.env.BASE_URL}${image.replace(/^\/+/, "")}`;
-}
-
+/** Shows the product photo if one is set, otherwise a tinted emoji tile. */
 export function ProductImage({ product, className, emojiClassName }: ProductImageProps) {
-  const [failed, setFailed] = useState(false);
-
-  if (product.image && !failed) {
+  if (product.image) {
     return (
       <img
-        src={resolveImageSrc(product.image)}
+        src={product.image}
         alt={product.name}
         loading="lazy"
-        onError={() => setFailed(true)}
         className={cn("h-full w-full object-cover", className)}
       />
     );
