@@ -5,9 +5,5 @@ import { defineConfig } from "vite";
 export default defineConfig({
   base: "/Week-8-Graded-Mini-Project/",
   plugins: [react()],
-  resolve: {
-    alias: {
-      "@": path.resolve(__dirname, "./src"),
-    },
-  },
+  resolve: { alias: { "@": path.resolve(__dirname, "./src") } },
 });
