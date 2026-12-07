@@ -3,13 +3,7 @@ import { useMemo, useState } from "react";
 import { ProductCard } from "@/components/ProductCard";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { categories, products } from "@/data/products";
 import type { CategoryFilter, Product, SortOption } from "@/types";
 
@@ -61,11 +55,11 @@ export function ProductListPage() {
     <div className="space-y-8">
       <section className="rounded-2xl bg-secondary px-6 py-8 sm:px-10 sm:py-12">
         <h1 className="max-w-xl text-3xl font-bold tracking-tight text-secondary-foreground sm:text-4xl">
-          Masustansya at masarap. Healthy Filipino food, delivered.
+          Masustansya at Masarap. 
+          Healthy Filipino food, delivered at your home.
         </h1>
         <p className="mt-3 max-w-lg text-muted-foreground">
-          Hearty favorites like tinola, sinigang and inasal, lightened up with brown rice, lean
-          protein and plenty of gulay.
+          Mga paboritong pagkaing Pinoy Masarap at Pinasustansya gamit ang brown rice, malilinis at piling karne, at sari-saring sariwang gulay.
         </p>
       </section>
 
