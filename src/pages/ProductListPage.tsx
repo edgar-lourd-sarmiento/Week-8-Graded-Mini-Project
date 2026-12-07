@@ -55,11 +55,12 @@ export function ProductListPage() {
     <div className="space-y-8">
       <section className="rounded-2xl bg-secondary px-6 py-8 sm:px-10 sm:py-12">
         <h1 className="max-w-xl text-3xl font-bold tracking-tight text-secondary-foreground sm:text-4xl">
-          Masustansya at Masarap. 
-          Healthy Filipino food, delivered at your home.
+          Masustansya at Masarap!
+          <br />
+          Comfort and Healthy Filipino food, straight delivered to your home.
         </h1>
         <p className="mt-3 max-w-lg text-muted-foreground">
-          Mga paboritong pagkaing Pinoy Masarap at Pinasustansya gamit ang brown rice, malilinis at piling karne, at sari-saring sariwang gulay.
+          Mga paboritong pagkaing pinoy na masarap at pinasustansya gamit ang brown rice, malilinis at piling karne, at sari-saring sariwang gulay.
         </p>
       </section>
 
