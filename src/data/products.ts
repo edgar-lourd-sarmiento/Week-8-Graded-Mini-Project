@@ -1,6 +1,6 @@
 import type { CategoryOption, Product } from "@/types";
 
-const menuImage = (file: string) => `${import.meta.env.BASE_URL}public/menu/${file}`;
+const menuImage = (file: string) => `${import.meta.env.BASE_URL}menu/${file}`;
 
 export const categories: CategoryOption[] = [
   { value: "all", label: "All" },
