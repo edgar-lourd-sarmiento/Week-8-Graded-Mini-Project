@@ -43,7 +43,13 @@ export function Layout() {
       </main>
 
       <footer className="layout__footer">
-        Healthy Filipino meals made to order. &copy; 2026 Healthy Eats
+        Healthy Filipino meals made to order. 
+        <br />
+        Disclaimer: Images displayed on this website are AI-generated and/or sourced from various online references.
+        <br />
+        They are presented solely for educational and demonstration purposes.
+        <br />
+        &copy; 2026 Healthy Eats
       </footer>
     </div>
   );

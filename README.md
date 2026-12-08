@@ -100,3 +100,15 @@ src/
 - Cart totals and the delivery fee logic are in `src/pages/CartPage.tsx`.
 - Dishes show an emoji tile by default. To use a photo, set the optional `image` field on a product to a URL or a file in `public/`.
 - Nutrition figures are rough estimates, not lab values.
+
+## Disclaimer
+
+The images displayed in this project are AI-generated
+and/or sourced from various online references. They are
+used exclusively for educational and demonstration
+purposes as part of an academic project.
+
+This website is not intended for commercial use.
+All images remain the property of their respective
+owners or creators, where applicable.
+No copyright infringement is intended.
