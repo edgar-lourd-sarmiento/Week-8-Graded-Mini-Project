@@ -1,17 +1,84 @@
 # Healthy Eats
 
-A small multi-page healthy food ordering storefront built with React, TypeScript, Zustand, React Router, Tailwind CSS and shadcn/ui components.
+A multi-page healthy food ordering storefront featuring 20 Filipino dishes. Built with React, TypeScript, Zustand, React Router, Tailwind CSS and shadcn/ui.
 
-## Run it
+## Screenshots
+
+### Product Listing (`/`)
+
+![Product listing page](docs/product-list.png)
+
+### Product Detail (`/products/:productId`)
+
+![Product detail page](docs/product-detail.png)
+
+### Cart (`/cart`)
+
+![Cart page](docs/cart.png)
+
+### Mobile view
+
+![Mobile view](docs/mobile.png)
+
+## Features
+
+- **Product listing** with a responsive grid (1 → 2 → 3 → 4 columns).
+- **Product detail** page with nutrition estimates and a quantity stepper.
+- **Cart** with add, remove, update quantity and clear, plus live item count and subtotal.
+- **Persistent cart**: cart state is saved to `localStorage`, so it survives a refresh.
+- **Pricing breakdown** in Philippine pesos (₱): 12% VAT included, ₱49 delivery fee, waived at ₱500 or more.
+- **Responsive** and mobile-first: the cart summary stacks under the items on small screens.
+- **Not-found page** for unknown routes.
+
+## Tech Stack
+
+- React + TypeScript (`strict` and `noImplicitAny` enabled, no use of `any`)
+- Zustand (cart state management)
+- React Router
+- Tailwind CSS
+- shadcn/ui (button, card, badge, input, select, sheet, separator)
+- Vite
+
+## Setup
+
+### Prerequisites
+
+- [Node.js](https://nodejs.org/) 18 or newer
+- npm
+
+### Installation
 
 ```bash
+# 1. Clone the repository
+git clone https://github.com/edgar-lourd-sarmiento/Week-8-Graded-Mini-Project.git
+
+# 2. Go into the project folder
+cd Week-8-Graded-Mini-Project
+
+# 3. Install dependencies
 npm install
+
+# 4. Start the development server
 npm run dev
 ```
 
-Build for production with `npm run build`.
+Then open the local URL printed in the terminal (usually http://localhost:5173).
 
-## Structure
+### Production build
+
+```bash
+npm run build
+```
+
+## Routes
+
+| Path                   | Page           |
+| ---------------------- | -------------- |
+| `/`                    | Product list   |
+| `/products/:productId` | Product detail |
+| `/cart`                | Cart           |
+
+## Project Structure
 
 ```
 public/
@@ -22,24 +89,14 @@ src/
   data/         Typed product catalogue
   store/        Zustand cart store (persisted to localStorage)
   components/   Layout, ProductCard, QuantityStepper
-    ui/         shadcn/ui components (button, card, badge, input, select, sheet, separator)
+    ui/         shadcn/ui components
   pages/        ProductListPage, ProductDetailPage, CartPage, NotFoundPage
 ```
 
-## Routes
-
-| Path                  | Page           |
-| --------------------- | -------------- |
-| `/`                   | Product list   |
-| `/products/:productId`| Product detail |
-| `/cart`               | Cart           |
-
 ## Notes
 
-- No `any` is used; `strict` and `noImplicitAny` are on in `tsconfig.json`.
-- Cart state (add, remove, update quantity, clear, plus item-count and subtotal selectors) lives in `src/store/cart.ts`.
-- Layout is mobile-first: the product grid goes 1 → 2 → 3 → 4 columns, and the cart summary stacks under the items on small screens.
-- The menu is 20 healthy Filipino dishes (rice meals, sabaw, gulay, ensalada, inumin, merienda) in `src/data/products.ts`.
-- Prices are in Philippine pesos (₱) and include 12% VAT. The cart shows the VAT portion, charges a ₱49 delivery fee, and waives it at ₱500 or more (`src/pages/CartPage.tsx`).
+- The cart store (`src/store/cart.ts`) exposes add, remove, update quantity and clear actions, plus item-count and subtotal selectors.
+- The menu lives in `src/data/products.ts`: rice meals, sabaw, gulay, ensalada, inumin and merienda.
+- Cart totals and the delivery fee logic are in `src/pages/CartPage.tsx`.
 - Dishes show an emoji tile by default. To use a photo, set the optional `image` field on a product to a URL or a file in `public/`.
 - Nutrition figures are rough estimates, not lab values.
