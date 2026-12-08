@@ -25,18 +25,12 @@ export interface NutritionInfo {
 
 export interface Product {
   id: string;
-  /** Filipino dish name shown as the title. */
   name: string;
-  /** Short English description of the dish name, shown as a subtitle. */
   englishName: string;
   description: string;
-  /** Price in Philippine pesos (VAT inclusive). */
   price: number;
   category: ProductCategory;
-  /** Emoji used as a placeholder tile when no photo is set. */
-  emoji: string;
-  /** Optional photo URL. When omitted, an emoji tile is shown. */
-  image?: string;
+  image: string;
   rating: number;
   reviewCount: number;
   tags: DietaryTag[];

@@ -1,0 +1,442 @@
+/*
+ * App.css — page-level styles for src/pages/*
+ *
+ * Naming follows BEM: .block, .block__element, .block__element--modifier.
+ * Each rule composes the project's Tailwind utilities with @apply, so the
+ * colours, spacing and radius still come from the theme tokens defined in
+ * index.css / tailwind.config.ts.
+ *
+ * This file must be imported AFTER index.css (see main.tsx). The shadcn/ui
+ * components (Button, Card, Badge, ...) ship with their own utility classes;
+ * because App.css comes later in the cascade, the rules below win over them
+ * at equal specificity (e.g. .cart-item__remove overrides the icon Button size).
+ *
+ * Sections:
+ *   1. CartPage            (.cart-empty, .cart-page, .cart-item, .cart-summary)
+ *   2. ProductListPage     (.product-list)
+ *   3. ProductDetailPage   (.product-missing, .product-detail)
+ *   4. NotFoundPage        (.not-found)
+ */
+
+/* ==========================================================================
+   1. CartPage
+   ========================================================================== */
+
+/* --- Empty state ---------------------------------------------------------- */
+
+.cart-empty {
+  @apply mx-auto flex max-w-md flex-col items-center py-16 text-center;
+}
+
+.cart-empty__icon-wrap {
+  @apply mb-4 rounded-full bg-secondary p-5;
+}
+
+.cart-empty__icon {
+  @apply h-8 w-8 text-primary;
+}
+
+.cart-empty__title {
+  @apply text-2xl font-bold;
+}
+
+.cart-empty__text {
+  @apply mt-2 text-muted-foreground;
+}
+
+.cart-empty__action {
+  @apply mt-6;
+}
+
+/* --- Page shell ----------------------------------------------------------- */
+
+.cart-page {
+  @apply space-y-6;
+}
+
+.cart-page__header {
+  @apply flex items-center justify-between;
+}
+
+.cart-page__title {
+  @apply text-2xl font-bold sm:text-3xl;
+}
+
+.cart-page__layout {
+  @apply grid gap-6 lg:grid-cols-3;
+}
+
+.cart-page__items {
+  @apply space-y-4 lg:col-span-2;
+}
+
+/* --- Cart line item ------------------------------------------------------- */
+
+.cart-item__content {
+  @apply flex gap-4 p-4;
+}
+
+.cart-item__thumb {
+  @apply h-20 w-20 shrink-0 overflow-hidden rounded-md bg-muted sm:h-28 sm:w-28;
+}
+
+.cart-item__body {
+  @apply flex min-w-0 flex-1 flex-col justify-between gap-2;
+}
+
+.cart-item__top {
+  @apply flex items-start justify-between gap-2;
+}
+
+.cart-item__info {
+  @apply min-w-0;
+}
+
+.cart-item__name {
+  @apply block truncate font-semibold hover:text-primary;
+}
+
+.cart-item__unit-price {
+  @apply text-sm text-muted-foreground;
+}
+
+.cart-item__remove {
+  @apply h-8 w-8 shrink-0 text-muted-foreground hover:text-destructive;
+}
+
+.cart-item__remove-icon {
+  @apply h-4 w-4;
+}
+
+.cart-item__bottom {
+  @apply flex items-center justify-between;
+}
+
+.cart-item__total {
+  @apply font-bold;
+}
+
+/* --- Order summary -------------------------------------------------------- */
+
+.cart-summary {
+  @apply lg:col-span-1;
+}
+
+.cart-summary__card {
+  @apply lg:sticky lg:top-24;
+}
+
+.cart-summary__body {
+  @apply space-y-3 text-sm;
+}
+
+.cart-summary__row {
+  @apply flex justify-between;
+}
+
+.cart-summary__row--total {
+  @apply text-base font-bold;
+}
+
+.cart-summary__label {
+  @apply text-muted-foreground;
+}
+
+.cart-summary__notice {
+  @apply rounded-md bg-accent px-3 py-2 text-xs text-accent-foreground;
+}
+
+.cart-summary__vat {
+  @apply text-xs text-muted-foreground;
+}
+
+.cart-summary__footer {
+  @apply flex-col gap-2;
+}
+
+.cart-summary__button {
+  @apply w-full;
+}
+
+/* ==========================================================================
+   2. ProductListPage
+   ========================================================================== */
+
+.product-list {
+  @apply space-y-8;
+}
+
+/* --- Hero ----------------------------------------------------------------- */
+
+.product-list__hero {
+  @apply rounded-2xl bg-secondary px-6 py-8 sm:px-10 sm:py-12;
+}
+
+.product-list__hero-title {
+  @apply max-w-xl text-3xl font-bold tracking-tight text-secondary-foreground sm:text-4xl;
+}
+
+.product-list__hero-text {
+  @apply mt-3 max-w-lg text-muted-foreground;
+}
+
+/* --- Search, sort and category filters ------------------------------------ */
+
+.product-list__filters {
+  @apply space-y-4;
+}
+
+.product-list__toolbar {
+  @apply flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between;
+}
+
+.product-list__search {
+  @apply relative w-full sm:max-w-sm;
+}
+
+.product-list__search-icon {
+  @apply pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground;
+}
+
+.product-list__search-input {
+  @apply pl-9;
+}
+
+.product-list__sort {
+  @apply w-full sm:w-52;
+}
+
+.product-list__categories {
+  @apply -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0;
+}
+
+.product-list__category-button {
+  @apply shrink-0 rounded-full;
+}
+
+/* --- Results -------------------------------------------------------------- */
+
+.product-list__empty {
+  @apply py-16 text-center text-muted-foreground;
+}
+
+.product-list__grid {
+  @apply grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4;
+}
+
+/* ==========================================================================
+   3. ProductDetailPage
+   ========================================================================== */
+
+/* --- "Meal not found" state ----------------------------------------------- */
+
+.product-missing {
+  @apply py-16 text-center;
+}
+
+.product-missing__title {
+  @apply text-2xl font-bold;
+}
+
+.product-missing__text {
+  @apply mt-2 text-muted-foreground;
+}
+
+.product-missing__action {
+  @apply mt-6;
+}
+
+/* --- Page shell ----------------------------------------------------------- */
+
+.product-detail {
+  @apply space-y-6;
+}
+
+.product-detail__back {
+  @apply -ml-3;
+}
+
+.product-detail__layout {
+  @apply grid gap-8 md:grid-cols-2 lg:gap-12;
+}
+
+/* Shared 16px icon size used by the back arrow, meta row and add button. */
+.product-detail__icon {
+  @apply h-4 w-4;
+}
+
+.product-detail__icon--star {
+  @apply fill-amber-400 text-amber-400;
+}
+
+/* --- Image ---------------------------------------------------------------- */
+
+.product-detail__media {
+  @apply aspect-square overflow-hidden rounded-2xl bg-muted;
+}
+
+/* --- Info column ---------------------------------------------------------- */
+
+.product-detail__info {
+  @apply space-y-5;
+}
+
+.product-detail__tags {
+  @apply flex flex-wrap gap-1.5;
+}
+
+.product-detail__tag {
+  @apply capitalize;
+}
+
+.product-detail__title {
+  @apply text-3xl font-bold tracking-tight;
+}
+
+.product-detail__subtitle {
+  @apply mt-1 text-muted-foreground;
+}
+
+.product-detail__meta {
+  @apply flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground;
+}
+
+.product-detail__meta-item {
+  @apply flex items-center gap-1;
+}
+
+.product-detail__description {
+  @apply text-muted-foreground;
+}
+
+.product-detail__price {
+  @apply text-3xl font-bold;
+}
+
+.product-detail__actions {
+  @apply flex flex-wrap items-center gap-4;
+}
+
+.product-detail__add-button {
+  @apply flex-1 sm:flex-none;
+}
+
+.product-detail__section-title {
+  @apply mb-2 font-semibold;
+}
+
+.product-detail__ingredients {
+  @apply flex flex-wrap gap-1.5;
+}
+
+/* --- Nutrition card ------------------------------------------------------- */
+
+.product-detail__nutrition-header {
+  @apply pb-3;
+}
+
+.product-detail__nutrition-title {
+  @apply text-base;
+}
+
+.product-detail__nutrition-list {
+  @apply grid grid-cols-2 gap-x-6 gap-y-2 text-sm sm:grid-cols-3;
+}
+
+.product-detail__nutrition-label {
+  @apply text-muted-foreground;
+}
+
+.product-detail__nutrition-value {
+  @apply font-semibold;
+}
+
+/* ==========================================================================
+   4. NotFoundPage
+   ========================================================================== */
+
+.not-found {
+  @apply py-16 text-center;
+}
+
+.not-found__code {
+  @apply text-4xl font-bold;
+}
+
+.not-found__text {
+  @apply mt-2 text-muted-foreground;
+}
+
+.not-found__action {
+  @apply mt-6;
+}
+
+/* ==========================================================================
+   5. Layout  (src/components/Layout.tsx)
+   ========================================================================== */
+
+   .layout { @apply flex min-h-screen flex-col; }
+
+   .layout__header { @apply sticky top-0 z-40 border-b bg-background/90 backdrop-blur; }
+   .layout__header-inner { @apply flex h-16 items-center justify-between; }
+   .layout__brand { @apply flex items-center gap-2 text-lg font-bold text-primary; }
+   .layout__brand-icon { @apply h-6 w-6; }
+   
+   .layout__nav { @apply flex items-center gap-1 sm:gap-2; }
+   .layout__nav-link { @apply rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted; }
+   /* Must stay after .layout__nav-link so it wins the text colour. */
+   .layout__nav-link--active { @apply text-primary; }
+   
+   .layout__cart-button { @apply relative; }
+   .layout__cart-icon { @apply h-4 w-4; }
+   .layout__cart-label { @apply hidden sm:inline; }
+   .layout__cart-badge { @apply ml-1 h-5 min-w-5 justify-center px-1.5; }
+   
+   .layout__main { @apply flex-1 py-6 sm:py-10; }
+   .layout__footer { @apply border-t py-6 text-center text-sm text-muted-foreground; }
+   
+   /* ==========================================================================
+      6. ProductCard  (src/components/ProductCard.tsx)
+      ========================================================================== */
+   
+   .product-card { @apply flex h-full flex-col overflow-hidden transition-shadow hover:shadow-md; }
+   .product-card__media-link { @apply block; }
+   .product-card__media { @apply aspect-[4/3] overflow-hidden bg-muted; }
+   .product-card__image { @apply transition-transform duration-300 hover:scale-105; }
+   .product-card__header { @apply pb-2; }
+   .product-card__tags { @apply flex flex-wrap gap-1.5; }
+   .product-card__tag { @apply capitalize; }
+   .product-card__title-link { @apply hover:text-primary; }
+   .product-card__english-name { @apply text-xs text-muted-foreground; }
+   .product-card__content { @apply flex-1; }
+   .product-card__description { @apply line-clamp-2 text-sm text-muted-foreground; }
+   .product-card__meta { @apply mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground; }
+   .product-card__meta-item { @apply flex items-center gap-1; }
+   .product-card__icon { @apply h-3.5 w-3.5; }
+   .product-card__icon--star { @apply fill-amber-400 text-amber-400; }
+   .product-card__footer { @apply justify-between; }
+   .product-card__price { @apply text-lg font-bold; }
+   .product-card__add-icon { @apply h-4 w-4; }
+   
+   /* ==========================================================================
+      7. ProductImage  (src/components/ProductImage.tsx)
+      ========================================================================== */
+   
+   .product-image { @apply h-full w-full; }
+   .product-image--photo { @apply object-cover; }
+   .product-image--tile { @apply flex items-center justify-center; }
+   .product-image--rice-meals { @apply bg-amber-100; }
+   .product-image--sabaw { @apply bg-orange-100; }
+   .product-image--gulay { @apply bg-lime-100; }
+   .product-image--ensalada { @apply bg-emerald-100; }
+   .product-image--inumin { @apply bg-sky-100; }
+   .product-image--merienda { @apply bg-rose-100; }
+   
+   /* ==========================================================================
+      8. QuantityStepper  (src/components/QuantityStepper.tsx)
+      ========================================================================== */
+   
+   .quantity-stepper { @apply inline-flex items-center gap-1; }
+   .quantity-stepper__button { @apply h-8 w-8; }
+   .quantity-stepper__icon { @apply h-3.5 w-3.5; }
+   .quantity-stepper__value { @apply w-8 text-center text-sm font-medium tabular-nums; }

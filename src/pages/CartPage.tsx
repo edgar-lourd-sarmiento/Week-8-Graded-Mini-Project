@@ -22,15 +22,15 @@ export function CartPage() {
 
   if (items.length === 0) {
     return (
-      <div className="mx-auto flex max-w-md flex-col items-center py-16 text-center">
-        <div className="mb-4 rounded-full bg-secondary p-5">
-          <ShoppingBag className="h-8 w-8 text-primary" aria-hidden="true" />
+      <div className="cart-empty">
+        <div className="cart-empty__icon-wrap">
+          <ShoppingBag className="cart-empty__icon" aria-hidden="true" />
         </div>
-        <h1 className="text-2xl font-bold">Your cart is empty</h1>
-        <p className="mt-2 text-muted-foreground">
+        <h1 className="cart-empty__title">Your cart is empty</h1>
+        <p className="cart-empty__text">
           Add a few fresh meals from the menu to get started.
         </p>
-        <Button asChild className="mt-6">
+        <Button asChild className="cart-empty__action">
           <Link to="/">Browse the menu</Link>
         </Button>
       </div>
@@ -43,59 +43,53 @@ export function CartPage() {
   const remainingForFree = Math.max(0, FREE_DELIVERY_THRESHOLD - subtotal);
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold sm:text-3xl">Your cart</h1>
+    <div className="cart-page">
+      <div className="cart-page__header">
+        <h1 className="cart-page__title">Your cart</h1>
         <Button variant="ghost" size="sm" onClick={clearCart}>
           Clear cart
         </Button>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-3">
-        <ul className="space-y-4 lg:col-span-2">
+      <div className="cart-page__layout">
+        <ul className="cart-page__items">
           {items.map(({ product, quantity }) => (
             <li key={product.id}>
               <Card>
-                <CardContent className="flex gap-4 p-4">
-                  <Link
-                    to={`/products/${product.id}`}
-                    className="h-20 w-20 shrink-0 overflow-hidden rounded-md bg-muted sm:h-28 sm:w-28"
-                  >
-                    <ProductImage product={product} emojiClassName="text-4xl sm:text-5xl" />
+                <CardContent className="cart-item__content">
+                  <Link to={`/products/${product.id}`} className="cart-item__thumb">
+                    <ProductImage product={product} />
                   </Link>
 
-                  <div className="flex min-w-0 flex-1 flex-col justify-between gap-2">
-                    <div className="flex items-start justify-between gap-2">
-                      <div className="min-w-0">
-                        <Link
-                          to={`/products/${product.id}`}
-                          className="block truncate font-semibold hover:text-primary"
-                        >
+                  <div className="cart-item__body">
+                    <div className="cart-item__top">
+                      <div className="cart-item__info">
+                        <Link to={`/products/${product.id}`} className="cart-item__name">
                           {product.name}
                         </Link>
-                        <p className="text-sm text-muted-foreground">
+                        <p className="cart-item__unit-price">
                           {formatPrice(product.price)} each
                         </p>
                       </div>
                       <Button
                         variant="ghost"
                         size="icon"
-                        className="h-8 w-8 shrink-0 text-muted-foreground hover:text-destructive"
+                        className="cart-item__remove"
                         onClick={() => removeItem(product.id)}
                         aria-label={`Remove ${product.name}`}
                       >
-                        <Trash2 className="h-4 w-4" aria-hidden="true" />
+                        <Trash2 className="cart-item__remove-icon" aria-hidden="true" />
                       </Button>
                     </div>
 
-                    <div className="flex items-center justify-between">
+                    <div className="cart-item__bottom">
                       <QuantityStepper
                         value={quantity}
                         min={1}
                         onChange={(next) => updateQuantity(product.id, next)}
                         label={`Quantity for ${product.name}`}
                       />
-                      <span className="font-bold">
+                      <span className="cart-item__total">
                         {formatPrice(product.price * quantity)}
                       </span>
                     </div>
@@ -106,39 +100,39 @@ export function CartPage() {
           ))}
         </ul>
 
-        <aside className="lg:col-span-1">
-          <Card className="lg:sticky lg:top-24">
+        <aside className="cart-summary">
+          <Card className="cart-summary__card">
             <CardHeader>
               <CardTitle>Order summary</CardTitle>
             </CardHeader>
-            <CardContent className="space-y-3 text-sm">
-              <div className="flex justify-between">
-                <span className="text-muted-foreground">Subtotal</span>
+            <CardContent className="cart-summary__body">
+              <div className="cart-summary__row">
+                <span className="cart-summary__label">Subtotal</span>
                 <span>{formatPrice(subtotal)}</span>
               </div>
-              <div className="flex justify-between">
-                <span className="text-muted-foreground">Delivery</span>
+              <div className="cart-summary__row">
+                <span className="cart-summary__label">Delivery</span>
                 <span>{delivery === 0 ? "Free" : formatPrice(delivery)}</span>
               </div>
               {remainingForFree > 0 && (
-                <p className="rounded-md bg-accent px-3 py-2 text-xs text-accent-foreground">
+                <p className="cart-summary__notice">
                   Add {formatPrice(remainingForFree)} more for free delivery.
                 </p>
               )}
               <Separator />
-              <div className="flex justify-between text-base font-bold">
+              <div className="cart-summary__row cart-summary__row--total">
                 <span>Total</span>
                 <span>{formatPrice(total)}</span>
               </div>
-              <p className="text-xs text-muted-foreground">
+              <p className="cart-summary__vat">
                 Includes 12% VAT of {formatPrice(vatIncluded)}.
               </p>
             </CardContent>
-            <CardFooter className="flex-col gap-2">
-              <Button size="lg" className="w-full">
+            <CardFooter className="cart-summary__footer">
+              <Button size="lg" className="cart-summary__button">
                 Checkout
               </Button>
-              <Button asChild variant="outline" className="w-full">
+              <Button asChild variant="outline" className="cart-summary__button">
                 <Link to="/">Continue shopping</Link>
               </Button>
             </CardFooter>

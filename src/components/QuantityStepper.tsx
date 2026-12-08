@@ -17,31 +17,31 @@ export function QuantityStepper({
   label = "Quantity",
 }: QuantityStepperProps) {
   return (
-    <div className="inline-flex items-center gap-1" role="group" aria-label={label}>
+    <div className="quantity-stepper" role="group" aria-label={label}>
       <Button
         type="button"
         variant="outline"
         size="icon"
-        className="h-8 w-8"
+        className="quantity-stepper__button"
         onClick={() => onChange(value - 1)}
         disabled={value <= min}
         aria-label="Decrease quantity"
       >
-        <Minus className="h-3.5 w-3.5" aria-hidden="true" />
+        <Minus className="quantity-stepper__icon" aria-hidden="true" />
       </Button>
-      <span className="w-8 text-center text-sm font-medium tabular-nums" aria-live="polite">
+      <span className="quantity-stepper__value" aria-live="polite">
         {value}
       </span>
       <Button
         type="button"
         variant="outline"
         size="icon"
-        className="h-8 w-8"
+        className="quantity-stepper__button"
         onClick={() => onChange(value + 1)}
         disabled={value >= max}
         aria-label="Increase quantity"
       >
-        <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+        <Plus className="quantity-stepper__icon" aria-hidden="true" />
       </Button>
     </div>
   );

@@ -37,12 +37,12 @@ export function ProductDetailPage() {
 
   if (!product) {
     return (
-      <div className="py-16 text-center">
-        <h1 className="text-2xl font-bold">Meal not found</h1>
-        <p className="mt-2 text-muted-foreground">
+      <div className="product-missing">
+        <h1 className="product-missing__title">Meal not found</h1>
+        <p className="product-missing__text">
           We couldn&apos;t find the meal you were looking for.
         </p>
-        <Button asChild className="mt-6">
+        <Button asChild className="product-missing__action">
           <Link to="/">Back to menu</Link>
         </Button>
       </div>
@@ -56,59 +56,59 @@ export function ProductDetailPage() {
   };
 
   return (
-    <div className="space-y-6">
-      <Button asChild variant="ghost" size="sm" className="-ml-3">
+    <div className="product-detail">
+      <Button asChild variant="ghost" size="sm" className="product-detail__back">
         <Link to="/">
-          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+          <ArrowLeft className="product-detail__icon" aria-hidden="true" />
           Back to menu
         </Link>
       </Button>
 
-      <div className="grid gap-8 md:grid-cols-2 lg:gap-12">
-        <div className="aspect-square overflow-hidden rounded-2xl bg-muted">
-          <ProductImage product={product} emojiClassName="text-8xl sm:text-9xl" />
+      <div className="product-detail__layout">
+        <div className="product-detail__media">
+          <ProductImage product={product} />
         </div>
 
-        <div className="space-y-5">
-          <div className="flex flex-wrap gap-1.5">
+        <div className="product-detail__info">
+          <div className="product-detail__tags">
             {product.tags.map((tag) => (
-              <Badge key={tag} variant="secondary" className="capitalize">
+              <Badge key={tag} variant="secondary" className="product-detail__tag">
                 {tag.replace("-", " ")}
               </Badge>
             ))}
           </div>
 
           <div>
-            <h1 className="text-3xl font-bold tracking-tight">{product.name}</h1>
-            <p className="mt-1 text-muted-foreground">{product.englishName}</p>
+            <h1 className="product-detail__title">{product.name}</h1>
+            <p className="product-detail__subtitle">{product.englishName}</p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground">
-            <span className="flex items-center gap-1">
-              <Star className="h-4 w-4 fill-amber-400 text-amber-400" aria-hidden="true" />
+          <div className="product-detail__meta">
+            <span className="product-detail__meta-item">
+              <Star className="product-detail__icon product-detail__icon--star" aria-hidden="true" />
               {product.rating.toFixed(1)} ({product.reviewCount} reviews)
             </span>
-            <span className="flex items-center gap-1">
-              <Clock className="h-4 w-4" aria-hidden="true" />
+            <span className="product-detail__meta-item">
+              <Clock className="product-detail__icon" aria-hidden="true" />
               {product.prepTimeMinutes} min prep
             </span>
           </div>
 
-          <p className="text-muted-foreground">{product.description}</p>
+          <p className="product-detail__description">{product.description}</p>
 
-          <p className="text-3xl font-bold">{formatPrice(product.price)}</p>
+          <p className="product-detail__price">{formatPrice(product.price)}</p>
 
-          <div className="flex flex-wrap items-center gap-4">
+          <div className="product-detail__actions">
             <QuantityStepper value={quantity} onChange={setQuantity} />
-            <Button size="lg" onClick={handleAdd} className="flex-1 sm:flex-none">
+            <Button size="lg" onClick={handleAdd} className="product-detail__add-button">
               {added ? (
                 <>
-                  <Check className="h-4 w-4" aria-hidden="true" />
+                  <Check className="product-detail__icon" aria-hidden="true" />
                   Added to cart
                 </>
               ) : (
                 <>
-                  <ShoppingBag className="h-4 w-4" aria-hidden="true" />
+                  <ShoppingBag className="product-detail__icon" aria-hidden="true" />
                   Add to cart &middot; {formatPrice(product.price * quantity)}
                 </>
               )}
@@ -118,8 +118,8 @@ export function ProductDetailPage() {
           <Separator />
 
           <div>
-            <h2 className="mb-2 font-semibold">Ingredients</h2>
-            <div className="flex flex-wrap gap-1.5">
+            <h2 className="product-detail__section-title">Ingredients</h2>
+            <div className="product-detail__ingredients">
               {product.ingredients.map((ingredient) => (
                 <Badge key={ingredient} variant="outline">
                   {ingredient}
@@ -129,15 +129,17 @@ export function ProductDetailPage() {
           </div>
 
           <Card>
-            <CardHeader className="pb-3">
-              <CardTitle className="text-base">Nutrition per serving</CardTitle>
+            <CardHeader className="product-detail__nutrition-header">
+              <CardTitle className="product-detail__nutrition-title">
+                Nutrition per serving
+              </CardTitle>
             </CardHeader>
             <CardContent>
-              <dl className="grid grid-cols-2 gap-x-6 gap-y-2 text-sm sm:grid-cols-3">
+              <dl className="product-detail__nutrition-list">
                 {toNutritionRows(product.nutrition).map((row) => (
                   <div key={row.label}>
-                    <dt className="text-muted-foreground">{row.label}</dt>
-                    <dd className="font-semibold">{row.value}</dd>
+                    <dt className="product-detail__nutrition-label">{row.label}</dt>
+                    <dd className="product-detail__nutrition-value">{row.value}</dd>
                   </div>
                 ))}
               </dl>
