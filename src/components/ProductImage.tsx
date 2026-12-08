@@ -13,11 +13,10 @@ const tileColors: Record<ProductCategory, string> = {
 interface ProductImageProps {
   product: Product;
   className?: string;
-  emojiClassName?: string;
 }
 
 /** Shows the product photo if one is set, otherwise a tinted emoji tile. */
-export function ProductImage({ product, className, emojiClassName }: ProductImageProps) {
+export function ProductImage({ product, className }: ProductImageProps) {
   if (product.image) {
     return (
       <img
@@ -39,9 +38,6 @@ export function ProductImage({ product, className, emojiClassName }: ProductImag
         className,
       )}
     >
-      <span className={cn("text-6xl", emojiClassName)} aria-hidden="true">
-        {product.emoji}
-      </span>
     </div>
   );
 }

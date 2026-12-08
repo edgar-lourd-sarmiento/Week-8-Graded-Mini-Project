@@ -52,34 +52,31 @@ export function ProductListPage() {
   }, [category, query, sort]);
 
   return (
-    <div className="space-y-8">
-      <section className="rounded-2xl bg-secondary px-6 py-8 sm:px-10 sm:py-12">
-        <h1 className="max-w-xl text-3xl font-bold tracking-tight text-secondary-foreground sm:text-4xl">
+    <div className="product-list">
+      <section className="product-list__hero">
+        <h1 className="product-list__hero-title">
           Masustansya at Masarap!
           <br />
           Comfort and Healthy Filipino food, straight delivered to your home.
         </h1>
-        <p className="mt-3 max-w-lg text-muted-foreground">
+        <p className="product-list__hero-text">
           Mga paboritong pagkaing pinoy na masarap at pinasustansya gamit ang brown rice, malilinis at piling karne, at sari-saring sariwang gulay.
         </p>
       </section>
 
-      <section className="space-y-4" aria-label="Filter products">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div className="relative w-full sm:max-w-sm">
-            <Search
-              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
-              aria-hidden="true"
-            />
+      <section className="product-list__filters" aria-label="Filter products">
+        <div className="product-list__toolbar">
+          <div className="product-list__search">
+            <Search className="product-list__search-icon" aria-hidden="true" />
             <Input
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder="Search dishes"
-              className="pl-9"
+              className="product-list__search-input"
               aria-label="Search dishes"
             />
           </div>
-          <div className="w-full sm:w-52">
+          <div className="product-list__sort">
             <Select
               value={sort}
               onValueChange={(value) => {
@@ -100,7 +97,7 @@ export function ProductListPage() {
           </div>
         </div>
 
-        <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0">
+        <div className="product-list__categories">
           {categories.map((option) => (
             <Button
               key={option.value}
@@ -108,7 +105,7 @@ export function ProductListPage() {
               variant={category === option.value ? "default" : "outline"}
               onClick={() => setCategory(option.value)}
               aria-pressed={category === option.value}
-              className="shrink-0 rounded-full"
+              className="product-list__category-button"
             >
               {option.label}
             </Button>
@@ -117,11 +114,11 @@ export function ProductListPage() {
       </section>
 
       {visible.length === 0 ? (
-        <p className="py-16 text-center text-muted-foreground">
+        <p className="product-list__empty">
           No meals match your search. Try a different keyword or category.
         </p>
       ) : (
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <div className="product-list__grid">
           {visible.map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}

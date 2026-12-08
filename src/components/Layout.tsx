@@ -48,7 +48,7 @@ export function Layout() {
       </main>
 
       <footer className="border-t py-6 text-center text-sm text-muted-foreground">
-        Healthy Filipino meals made to order. Prices in Philippine pesos (₱), VAT included. &copy; 2026 Healthy Eats
+        Healthy Filipino meals made to order. &copy; 2026 Healthy Eats
       </footer>
     </div>
   );
