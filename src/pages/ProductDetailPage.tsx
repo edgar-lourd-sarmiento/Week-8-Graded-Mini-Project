@@ -133,6 +133,10 @@ export function ProductDetailPage() {
               <CardTitle className="product-detail__nutrition-title">
                 Nutrition per serving
               </CardTitle>
+              <p className="product-detail__nutrition-disclaimer">
+                Estimated nutritional values only. Actual nutritional
+                content may vary depending on ingredients and preparation.
+              </p>
             </CardHeader>
             <CardContent>
               <dl className="product-detail__nutrition-list">
