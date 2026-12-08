@@ -366,7 +366,7 @@
  @apply h-6 w-6; 
 }
 
- .layout__nav { 
+.layout__nav { 
   @apply flex items-center gap-1 sm:gap-2; 
 }
 
@@ -382,24 +382,28 @@
   @apply relative; 
 }
 
- .layout__cart-icon { 
+.layout__cart-icon { 
   @apply h-4 w-4; 
 }
 
- .layout__cart-label { 
+.layout__cart-label { 
   @apply hidden sm:inline; 
 }
 
- .layout__cart-badge { 
+.layout__cart-badge { 
   @apply ml-1 h-5 min-w-5 justify-center px-1.5; 
 }
 
- .layout__main { 
+.layout__main { 
   @apply flex-1 py-6 sm:py-10; 
 }
 
- .layout__footer { 
+.layout__footer { 
   @apply border-t py-6 text-center text-sm text-muted-foreground; 
+}
+
+.layout-disclaimer__footer {
+  @apply mt-1.5 w-full text-[10px] italic leading-relaxed text-gray-500;
 }
 
    /* ==========================================================================
