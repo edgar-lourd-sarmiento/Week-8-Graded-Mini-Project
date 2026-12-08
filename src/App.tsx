@@ -5,7 +5,6 @@ import { CartPage } from "@/pages/CartPage";
 import { NotFoundPage } from "@/pages/NotFoundPage";
 import { ProductDetailPage } from "@/pages/ProductDetailPage";
 import { ProductListPage } from "@/pages/ProductListPage";
-import "./App.css";
 
 function ScrollToTop() {
   const { pathname } = useLocation();
