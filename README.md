@@ -6,19 +6,19 @@ A multi-page healthy food ordering storefront featuring 20 Filipino dishes. Buil
 
 ### Product Listing (`/`)
 
-![Product listing page](docs/product-list.png)
+![Product listing page](docs/screenshot/product-list.png)
 
 ### Product Detail (`/products/:productId`)
 
-![Product detail page](docs/product-detail.png)
+![Product detail page](docs/screenshot/product-detail.png)
 
 ### Cart (`/cart`)
 
-![Cart page](docs/cart.png)
+![Cart page](docs/screenshot/cart.png)
 
 ### Mobile view
 
-![Mobile view](docs/mobile.png)
+![Mobile view](docs/screenshot/mobile.png)
 
 ## Features
 
