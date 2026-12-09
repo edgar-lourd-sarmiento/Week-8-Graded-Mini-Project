@@ -129,9 +129,6 @@ export function CartPage() {
               </p>
             </CardContent>
             <CardFooter className="cart-summary__footer">
-              <Button size="lg" className="cart-summary__button">
-                Checkout
-              </Button>
               <Button asChild variant="outline" className="cart-summary__button">
                 <Link to="/">Continue shopping</Link>
               </Button>

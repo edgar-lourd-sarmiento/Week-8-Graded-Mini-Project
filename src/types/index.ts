@@ -30,7 +30,7 @@ export interface Product {
   description: string;
   price: number;
   category: ProductCategory;
-  image: string;
+  image?: string;
   rating: number;
   reviewCount: number;
   tags: DietaryTag[];

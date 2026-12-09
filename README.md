@@ -20,16 +20,6 @@ A multi-page healthy food ordering storefront featuring 20 Filipino dishes. Buil
 
 ![Mobile view](docs/screenshot/mobile.png)
 
-## Features
-
-- **Product listing** with a responsive grid (1 → 2 → 3 → 4 columns).
-- **Product detail** page with nutrition estimates and a quantity stepper.
-- **Cart** with add, remove, update quantity and clear, plus live item count and subtotal.
-- **Persistent cart**: cart state is saved to `localStorage`, so it survives a refresh.
-- **Pricing breakdown** in Philippine pesos (₱): 12% VAT included, ₱49 delivery fee, waived at ₱500 or more.
-- **Responsive** and mobile-first: the cart summary stacks under the items on small screens.
-- **Not-found page** for unknown routes.
-
 ## Tech Stack
 
 - React + TypeScript (`strict` and `noImplicitAny` enabled, no use of `any`)
@@ -103,12 +93,9 @@ src/
 
 ## Disclaimer
 
-The images displayed in this project are AI-generated
-and/or sourced from various online references. They are
-used exclusively for educational and demonstration
-purposes as part of an academic project.
+The images displayed in this project are AI-generated and/or sourced from various online references. 
+They are used exclusively for educational and demonstration purposes as part of an academic project.
 
 This website is not intended for commercial use.
-All images remain the property of their respective
-owners or creators, where applicable.
+All images remain the property of their respective owners or creators, where applicable.
 No copyright infringement is intended.
