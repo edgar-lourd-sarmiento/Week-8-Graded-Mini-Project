@@ -12,7 +12,6 @@ export const categories: CategoryOption[] = [
   { value: "merienda", label: "Merienda" },
 ];
 
-// Prices are in Philippine pesos. Nutrition values are approximate estimates.
 export const products: Product[] = [
   // ---- Rice meals ----
   {

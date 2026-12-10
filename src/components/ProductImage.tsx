@@ -1,8 +1,6 @@
 import { cn } from "@/lib/utils";
 import type { Product, ProductCategory } from "@/types";
 
-// Modifier classes live in App.css (section 7); keeping this a Record means
-// TypeScript flags any ProductCategory that is missing a tint.
 const tileModifiers: Record<ProductCategory, string> = {
   "rice-meals": "product-image--rice-meals",
   sabaw: "product-image--sabaw",
@@ -17,7 +15,6 @@ interface ProductImageProps {
   className?: string;
 }
 
-/** Shows the product photo if one is set, otherwise a tinted emoji tile. */
 export function ProductImage({ product, className }: ProductImageProps) {
   if (product.image) {
     return (

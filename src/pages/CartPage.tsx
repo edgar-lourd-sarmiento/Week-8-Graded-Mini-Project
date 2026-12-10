@@ -10,7 +10,6 @@ import { selectSubtotal, useCartStore } from "@/store/cart";
 
 const DELIVERY_FEE = 49;
 const FREE_DELIVERY_THRESHOLD = 500;
-// Philippine VAT is 12% and is already included in menu prices.
 const VAT_RATE = 0.12;
 
 export function CartPage() {
